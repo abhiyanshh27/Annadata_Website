@@ -1,15 +1,15 @@
 # Annadata – Food Donation & Community Support
 
-Annadata ek web application hai jo food donors aur NGOs ko connect karne mein madad karta hai. Donors bacha hua ya donate kiya ja sakne wala food list kar sakte hain, aur NGOs available donations dekhkar pickup coordinate kar sakte hain. Iska uddeshya food waste kam karna aur zaruratmand communities tak food pahunchana hai.
+Annadata is a web application that connects food donors with NGOs. Donors can list surplus or available food, and NGOs can review donations and coordinate pickups. The project aims to reduce food waste and help deliver food to communities in need.
 
 ## Features
 
-- **Donor aur NGO accounts:** Role ke hisaab se signup/login.
-- **Food donation management:** Donors food ka naam, quantity, unit, pickup address aur phone number ke saath donation post kar sakte hain.
-- **Donation status tracking:** Donations `Pending`, `Accepted`, `Received` ya `Rejected` jaise statuses ke saath track hote hain.
-- **NGO dashboard:** NGOs pending donations dekh sakte hain, requests accept/reject kar sakte hain aur pickup ke baad received mark kar sakte hain.
-- **Profile management:** Account ki basic contact details update kar sakte hain.
-- **Responsive web interface:** React-based frontend with Tailwind CSS styling.
+- **Donor and NGO accounts:** Sign up and log in using a selected account role.
+- **Food donation management:** Donors can post food donations with a name, quantity, unit, pickup address, and phone number.
+- **Donation status tracking:** Track donations through statuses such as `Pending`, `Accepted`, `Received`, and `Rejected`.
+- **NGO dashboard:** NGOs can review pending donations, accept or reject requests, and mark pickups as received.
+- **Profile management:** Update basic account and contact details.
+- **Responsive web interface:** React-based frontend styled with Tailwind CSS.
 
 ## Tech Stack
 
@@ -17,13 +17,13 @@ Annadata ek web application hai jo food donors aur NGOs ko connect karne mein ma
 - **Backend:** Node.js, Express
 - **Database:** MongoDB with Mongoose
 - **Authentication:** bcryptjs password hashing and JSON Web Tokens (JWT)
-- **Deployment:** Frontend GitHub Pages workflow; backend Render configuration
+- **Deployment:** GitHub Pages workflow for the frontend; Render configuration for the backend
 
 ## Project Structure
 
 ```text
 .
-├── backend/                 # Express API, MongoDB models and seed script
+├── backend/                 # Express API, MongoDB models, and seed script
 ├── frontend/                # React + Vite web application
 ├── .github/workflows/       # GitHub Pages deployment workflow
 └── render.yaml              # Render backend service configuration
@@ -34,7 +34,7 @@ Annadata ek web application hai jo food donors aur NGOs ko connect karne mein ma
 ### Requirements
 
 - Node.js 20 or later and npm
-- MongoDB instance (local MongoDB or MongoDB Atlas)
+- A MongoDB instance (local MongoDB or MongoDB Atlas)
 
 ### 1. Configure and run the backend
 
@@ -43,7 +43,7 @@ cd backend
 npm install
 ```
 
-`backend/.env` file banayein:
+Create a `backend/.env` file:
 
 ```env
 MONGO_URI=mongodb://localhost:27017/annadata
@@ -51,61 +51,61 @@ JWT_SECRET=replace-with-a-long-random-secret
 PORT=5005
 ```
 
-MongoDB service start karke backend chalayein:
+Start MongoDB, then run the backend:
 
 ```bash
 npm start
 ```
 
-API `http://localhost:5005` par chalegi. Health check ke liye `http://localhost:5005/health` kholen.
+The API will run at `http://localhost:5005`. Check its health at `http://localhost:5005/health`.
 
 ### 2. Configure and run the frontend
 
-Naye terminal mein:
+In a new terminal:
 
 ```bash
 cd frontend
 npm install
 ```
 
-`frontend/.env.local` file mein backend URL dein:
+Create a `frontend/.env.local` file and set the backend URL:
 
 ```env
 VITE_API_URL=http://localhost:5005
 ```
 
-Vite development server chalayein:
+Start the Vite development server:
 
 ```bash
 npm run dev
 ```
 
-Terminal mein dikhaya gaya local URL (aam taur par `http://localhost:5173`) browser mein kholen.
+Open the local URL shown in the terminal (usually `http://localhost:5173`).
 
-> `VITE_API_URL` frontend build ke samay use hota hai. Is variable mein sirf public API URL rakhein; frontend variables ko secret na samjhein.
+> `VITE_API_URL` is used when building the frontend. Set only the public API URL here; frontend environment variables must not contain secrets.
 
 ## Deployment
 
-- **Frontend:** Repository ka GitHub Actions workflow `main` branch par push hone par GitHub Pages build/deploy karta hai. Repository Settings → Secrets and variables → Actions → Variables mein `VITE_API_URL` naam ka repository variable set karein, jismein deployed backend ka public URL ho.
-- **Backend:** `render.yaml` Render web service configure karta hai. Render par `MONGO_URI` set karein; `JWT_SECRET` ko secure, unique secret rakhein (Render config ise generate karne ke liye set hai).
+- **Frontend:** The repository's GitHub Actions workflow builds and deploys to GitHub Pages when changes are pushed to `main`. In the repository settings, go to **Secrets and variables → Actions → Variables** and add a repository variable named `VITE_API_URL` containing the deployed backend's public URL.
+- **Backend:** `render.yaml` configures a Render web service. Set `MONGO_URI` in Render and use a secure, unique `JWT_SECRET` (the Render configuration is set to generate one).
 
-Deployment se pehle GitHub Pages aur backend CORS/API URL settings ko apne deployment domains ke saath verify karein.
+Before deploying, verify that the GitHub Pages configuration and backend CORS/API URL settings match your deployment domains.
 
 ## Backend API Overview
 
-| Method | Endpoint | Kaam |
+| Method | Endpoint | Description |
 | --- | --- | --- |
-| `POST` | `/api/auth/register` | Donor ya NGO account banana |
-| `POST` | `/api/auth/login` | Login aur JWT token lena |
-| `GET` | `/api/users/role/ngo` | NGO accounts list karna |
-| `GET` | `/api/donations` | Donations list karna |
-| `POST` | `/api/donations` | Nayi food donation banana |
-| `PUT` / `DELETE` | `/api/donations/:id` | Donation update ya delete karna |
-| `PATCH` | `/api/donations/:id/accept` | Donation accept karna |
-| `PATCH` | `/api/donations/:id/reject` | Donation reject karna |
-| `PATCH` | `/api/donations/:id/receive` | Donation received mark karna |
-| `GET` | `/health` | Backend/database health status |
+| `POST` | `/api/auth/register` | Register a donor or NGO account |
+| `POST` | `/api/auth/login` | Log in and receive a JWT |
+| `GET` | `/api/users/role/ngo` | List NGO accounts |
+| `GET` | `/api/donations` | List donations |
+| `POST` | `/api/donations` | Create a food donation |
+| `PUT` / `DELETE` | `/api/donations/:id` | Update or delete a donation |
+| `PATCH` | `/api/donations/:id/accept` | Accept a donation |
+| `PATCH` | `/api/donations/:id/reject` | Reject a donation |
+| `PATCH` | `/api/donations/:id/receive` | Mark a donation as received |
+| `GET` | `/health` | Check backend/database health |
 
 ## Contributing
 
-Issues aur pull requests ka swagat hai. Changes ke saath clear description dein aur local frontend build (`cd frontend && npm run build`) verify karein.
+Issues and pull requests are welcome. Please describe your changes clearly and verify the frontend build locally with `cd frontend && npm run build`.
