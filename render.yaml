@@ -7,7 +7,7 @@ services:
     startCommand: npm start
     healthCheckPath: /health
     envVars:
-      - key: MONGO_URI
+      - key: mongodb+srv://firstU:zrn_!cFGu3_@FirtUs@cluster0.8jnw7un.mongodb.net/annadata?retryWrites=true&w=majority
         sync: false
       - key: JWT_SECRET
         generateValue: true
