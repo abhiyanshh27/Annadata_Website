@@ -26,6 +26,13 @@ app.get('/', (req, res) => {
   res.send('ANNADATA API is running with MongoDB...');
 });
 
+app.get('/health', (req, res) => {
+  if (mongoose.connection.readyState !== 1) {
+    return res.status(503).json({ status: 'unavailable' });
+  }
+  res.json({ status: 'ok' });
+});
+
 // MongoDB Connection
 mongoose.connect(process.env.MONGO_URI || "mongodb://localhost:27017/annadata", {
   family: 4 // Force IPv4

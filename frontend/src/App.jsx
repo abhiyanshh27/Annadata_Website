@@ -10,7 +10,7 @@ import Profile from './pages/Profile';
 
 function App() {
   return (
-    <Router>
+    <Router basename="/Annadata_Website">
       <Layout>
         <Routes>
           <Route path="/" element={<LandingPage />} />

@@ -12,7 +12,7 @@ const NGODashboard = () => {
 
   const fetchRequests = async () => {
     try {
-      const res = await axios.get('http://localhost:5005/api/donations');
+      const res = await axios.get('/api/donations');
       // NGOs see pending requests that are either globally unassigned OR specifically assigned to them
       const availableRequests = res.data.filter(d => 
         (d.status === 'Pending' && !d.assignedNgoId) || d.assignedNgoId === user.id
@@ -34,7 +34,7 @@ const NGODashboard = () => {
 
   const handleAccept = async (id) => {
     try {
-      await axios.patch(`http://localhost:5005/api/donations/${id}/accept`, {
+      await axios.patch(`/api/donations/${id}/accept`, {
         ngoId: user.id
       });
       fetchRequests(); // Refresh list to show 'Accepted'
@@ -47,7 +47,7 @@ const NGODashboard = () => {
 
   const handleReject = async (id) => {
     try {
-      await axios.patch(`http://localhost:5005/api/donations/${id}/reject`, {
+      await axios.patch(`/api/donations/${id}/reject`, {
         ngoId: user.id
       });
       fetchRequests(); // Refresh list to hide rejected donation
@@ -60,7 +60,7 @@ const NGODashboard = () => {
 
   const handleReceive = async (id) => {
     try {
-      await axios.patch(`http://localhost:5005/api/donations/${id}/receive`);
+      await axios.patch(`/api/donations/${id}/receive`);
       fetchRequests(); // Refresh list to show 'Received'
       alert('Donation marked as Received!');
     } catch (err) {

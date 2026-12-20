@@ -22,13 +22,13 @@ const DonorDashboard = () => {
 
   const fetchDonations = async () => {
     try {
-      const res = await axios.get('http://localhost:5005/api/donations');
+      const res = await axios.get('/api/donations');
       const myDonations = user.id 
         ? res.data.filter(d => d.donorName === user.name || d.donorId === user.id)
         : res.data;
       setDonations(myDonations);
       
-      const ngoRes = await axios.get('http://localhost:5005/api/users/role/ngo');
+      const ngoRes = await axios.get('/api/users/role/ngo');
       setRegisteredNgos(ngoRes.data);
     } catch (err) {
       console.error("Error fetching donations", err);
@@ -59,7 +59,7 @@ const DonorDashboard = () => {
         donorId: user.id,
         assignedNgoId: ngoId // Specific assignment!
       };
-      await axios.post('http://localhost:5005/api/donations', newDonation);
+      await axios.post('/api/donations', newDonation);
       
       // Reset flow
       setShowAddForm(false);
@@ -89,7 +89,7 @@ const DonorDashboard = () => {
   const handleUpdateDonation = async (e) => {
     e.preventDefault();
     try {
-      await axios.put(`http://localhost:5005/api/donations/${editingDonation}`, formData);
+      await axios.put(`/api/donations/${editingDonation}`, formData);
       setEditingDonation(null);
       setFormData({ foodName: '', quantity: '', unit: 'Meals', pickupAddress: '', phone: '' });
       fetchDonations();
@@ -103,7 +103,7 @@ const DonorDashboard = () => {
   const handleDeleteDonation = async (id) => {
     if (window.confirm("Are you sure you want to delete this donation?")) {
       try {
-        await axios.delete(`http://localhost:5005/api/donations/${id}`);
+        await axios.delete(`/api/donations/${id}`);
         fetchDonations();
       } catch (err) {
         console.error("Error deleting donation", err);
@@ -118,7 +118,7 @@ const DonorDashboard = () => {
     // Simulate AI thinking delay
     setTimeout(async () => {
       try {
-        const res = await axios.get('http://localhost:5005/api/users/role/ngo');
+        const res = await axios.get('/api/users/role/ngo');
         const ngos = res.data;
         
         if (ngos.length > 0) {

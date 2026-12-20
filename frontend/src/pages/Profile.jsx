@@ -24,7 +24,7 @@ const Profile = () => {
 
     const fetchProfile = async () => {
       try {
-        const res = await axios.get(`http://localhost:5005/api/users/${user.id}`);
+        const res = await axios.get(`/api/users/${user.id}`);
         setProfileData(res.data);
         setEditForm({
           name: res.data.name || '',
@@ -45,7 +45,7 @@ const Profile = () => {
   const handleSave = async () => {
     setSaving(true);
     try {
-      const res = await axios.put(`http://localhost:5005/api/users/${user.id}`, editForm);
+      const res = await axios.put(`/api/users/${user.id}`, editForm);
       setProfileData(res.data);
       
       // Update local storage name so Navbar reflects changes

@@ -3,7 +3,7 @@ const dotenv = require('dotenv');
 
 dotenv.config();
 
-mongoose.connect(process.env.MONGO_URI || "mongodb+srv://Abhiyansh:AbhiVaishYansh@cluster0.8jnw7un.mongodb.net/annadata?retryWrites=true&w=majority")
+mongoose.connect(process.env.MONGO_URI)
   .then(async () => {
     console.log("Connected. Dropping indexes...");
     try {
